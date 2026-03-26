@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Logo Remover - Remove Logos & Watermarks from Images Online Free</title>
+  <meta name="description" content="Remove logos, watermarks, text and unwanted objects from your images online for free. AI-powered image cleanup tool.">
+  <meta name="keywords" content="image logo remover, remove logo from image, watermark remover, remove watermark online, image cleanup">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f23;
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1a1a3e 0%, #0f0f23 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 20px 0;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 24px; font-weight: bold; color: #7c6fff; }
+    .logo span { color: #e0e0e0; }
+    nav a {
+      color: #999;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #7c6fff; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #7c6fff, #c471ed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #888;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Main App */
+    .app-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* Upload Area */
+    .upload-area {
+      border: 2px dashed #333;
+      border-radius: 20px;
+      padding: 60px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(255,255,255,0.02);
+      margin-bottom: 30px;
+    }
+    .upload-area:hover {
+      border-color: #7c6fff;
+      background: rgba(124,111,255,0.05);
+    }
+    .upload-area.drag-over {
+      border-color: #7c6fff;
+      background: rgba(124,111,255,0.1);
+    }
+    .upload-icon { font-size: 60px; margin-bottom: 15px; }
+    .upload-text { font-size: 18px; color: #888; margin-bottom: 8px; }
+    .upload-hint { font-size: 14px; color: #555; }
+    .upload-area input { display: none; }
+
+    /* Editor */
+    .editor { display: none; margin-bottom: 30px; }
+    .editor.show { display: block; }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .editor-title { font-size: 18px; font-weight: bold; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #e0e0e0;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    .tool-btn:hover { background: rgba(124,111,255,0.2); border-color: #7c6fff; }
+    .tool-btn.active { background: #7c6fff; border-color: #7c6fff; color: white; }
+
+    .brush-size-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brush-size-group label { font-size: 13px; color: #888; }
+    .brush-size-group input[type="range"] {
+      width: 100px;
+      accent-color: #7c6fff;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      background: #1a1a3e;
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 400px;
+    }
+    .canvas-wrapper canvas {
+      max-width: 100%;
+      cursor: crosshair;
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c6fff, #c471ed);
+      color: white;
+      box-shadow: 0 4px 15px rgba(124,111,255,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(124,111,255,0.6);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: #e0e0e0;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+    /* Result */
+    .result { display: none; margin-bottom: 30px; }
+    .result.show { display: block; }
+    .result-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .result-header h2 {
+      font-size: 24px;
+      color: #7c6fff;
+      margin-bottom: 8px;
+    }
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .comparison-item {
+      background: #1a1a3e;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .comparison-label {
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      color: #888;
+      background: rgba(255,255,255,0.05);
+    }
+    .comparison-item img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Loading */
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .loading-overlay.show {
+      display: flex;
+    }
+    .spinner {
+      width: 50px; height: 50px;
+      border: 4px solid rgba(255,255,255,0.1);
+      border-top: 4px solid #7c6fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 18px; color: #e0e0e0; }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .step {
+      text-align: center;
+      padding: 30px 20px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .step-icon { font-size: 40px; margin-bottom: 15px; }
+    .step-title { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+    .step-desc { font-size: 13px; color: #666; line-height: 1.6; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #555;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 15px; }
+      .comparison { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">Logo<span>Remover</span></div>
+      <nav>
+        <a href="#how-it-works">How it Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Remove Logos & Watermarks Instantly</h1>
+    <p>AI-powered tool to erase logos, watermarks, text and unwanted objects from your images. Free, fast, and easy.</p>
+  </section>
+
+  <div class="app-container">
+    <!-- Upload -->
+    <div class="upload-area" id="uploadArea">
+      <div class="upload-icon">📷</div>
+      <div class="upload-text">Drop your image here or click to upload</div>
+      <div class="upload-hint">Supports JPG, PNG · Max 10MB</div>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png">
+    </div>
+
+    <!-- Editor -->
+    <div class="editor" id="editor">
+      <div class="editor-header">
+        <div class="editor-title">🖌️ Brush over the logo/watermark to remove it</div>
+        <div class="toolbar">
+          <div class="brush-size-group">
+            <label>Brush: <span id="brushSizeLabel">20</span>px</label>
+            <input type="range" id="brushSize" min="5" max="80" value="20">
+          </div>
+          <button class="tool-btn" id="undoBtn" title="Undo">↩ Undo</button>
+          <button class="tool-btn" id="clearMaskBtn" title="Clear mask">🗑 Clear</button>
+        </div>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="canvas"></canvas>
+      </div>
+      <div class="action-bar">
+        <button class="btn btn-secondary" id="reuploadBtn">↩ Re-upload</button>
+        <button class="btn btn-primary" id="removeBtn">✨ Remove Logo</button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result" id="result">
+      <div class="result-header">
+        <h2>✅ Logo Removed Successfully!</h2>
+        <p style="color:#888;">Compare the before and after</p>
+      </div>
+      <div class="comparison">
+        <div class="comparison-item">
+          <div class="comparison-label">Before</div>
+          <img id="beforeImg" alt="Before">
+        </div>
+        <div class="comparison-item">
+          <div class="comparison-label">After</div>
+          <img id="afterImg" alt="After">
+        </div>
+      </div>
+      <div class="action-bar">
+        <button class="btn btn-secondary" id="tryAgainBtn">🔄 Try Again</button>
+        <button class="btn btn-primary" id="downloadBtn">⬇ Download Result</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it Works -->
+  <section id="how-it-works">
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">📤</div>
+        <div class="step-title">1. Upload Image</div>
+        <div class="step-desc">Upload the image with the logo or watermark you want to remove.</div>
+      </div>
+      <div class="step">
+        <div class="step-icon">🖌️</div>
+        <div class="step-title">2. Mark the Area</div>
+        <div class="step-desc">Use the brush tool to paint over the logo or watermark area.</div>
+      </div>
+      <div class="step">
+        <div class="step-icon">✨</div>
+        <div class="step-title">3. Remove & Download</div>
+        <div class="step-desc">Click remove and download your clean image in seconds.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 LogoRemover. AI-powered image cleanup tool.</p>
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">AI is removing the logo...</div>
+  </div>
+
+  <script>
+    // ========== Config ==========
+    const API_KEY = 'b8aee2cf059b58e9a7dafafd9a1d3dfc56925dbaa79847f08a5120ff21ec316fb81c0283ccff7f49966558d5b5647b22';
+    const API_URL = 'https://clipdrop-api.co/cleanup/v1';
+
+    // ========== State ==========
+    let originalImage = null;   // 原图 Image 对象
+    let originalFile = null;    // 原图 File
+    let canvas, ctx;
+    let maskCanvas, maskCtx;
+    let isDrawing = false;
+    let brushSize = 20;
+    let maskHistory = [];       // undo 历史
+
+    // ========== DOM ==========
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const editor = document.getElementById('editor');
+    const result = document.getElementById('result');
+    const canvasEl = document.getElementById('canvas');
+    const brushSizeInput = document.getElementById('brushSize');
+    const brushSizeLabel = document.getElementById('brushSizeLabel');
+    const removeBtn = document.getElementById('removeBtn');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+
+    // ========== Upload ==========
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('drag-over');
+    });
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('drag-over');
+    });
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) handleFile(file);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) handleFile(e.target.files[0]);
+    });
+
+    function handleFile(file) {
+      if (file.size > 10 * 1024 * 1024) {
+        alert('File too large. Max 10MB.');
+        return;
+      }
+      originalFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          originalImage = img;
+          initEditor(img);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ========== Editor ==========
+    function initEditor(img) {
+      uploadArea.style.display = 'none';
+      editor.classList.add('show');
+      result.classList.remove('show');
+
+      canvas = canvasEl;
+      ctx = canvas.getContext('2d');
+
+      // 限制画布最大尺寸（显示用）
+      const maxW = Math.min(img.width, 900);
+      const scale = maxW / img.width;
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+
+      // 画原图
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      // 创建 mask canvas（同尺寸，黑底）
+      maskCanvas = document.createElement('canvas');
+      maskCanvas.width = img.width;
+      maskCanvas.height = img.height;
+      maskCtx = maskCanvas.getContext('2d');
+      maskCtx.fillStyle = 'black';
+      maskCtx.fillRect(0, 0, maskCanvas.width, maskCanvas.height);
+
+      maskHistory = [];
+      saveMaskState();
+    }
+
+    // ========== Drawing ==========
+    canvasEl.addEventListener('mousedown', startDraw);
+    canvasEl.addEventListener('mousemove', draw);
+    canvasEl.addEventListener('mouseup', stopDraw);
+    canvasEl.addEventListener('mouseleave', stopDraw);
+
+    // Touch support
+    canvasEl.addEventListener('touchstart', (e) => { e.preventDefault(); startDraw(getTouchEvent(e)); });
+    canvasEl.addEventListener('touchmove', (e) => { e.preventDefault(); draw(getTouchEvent(e)); });
+    canvasEl.addEventListener('touchend', (e) => { e.preventDefault(); stopDraw(); });
+
+    function getTouchEvent(e) {
+      const touch = e.touches[0];
+      const rect = canvasEl.getBoundingClientRect();
+      return { offsetX: touch.clientX - rect.left, offsetY: touch.clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      isDrawing = true;
+      drawAt(e.offsetX, e.offsetY);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      drawAt(e.offsetX, e.offsetY);
+    }
+
+    function stopDraw() {
+      if (isDrawing) {
+        isDrawing = false;
+        saveMaskState();
+      }
+    }
+
+    function drawAt(x, y) {
+      const scaleX = maskCanvas.width / canvas.width;
+      const scaleY = maskCanvas.height / canvas.height;
+
+      // 画到显示 canvas（半透明红色）
+      ctx.beginPath();
+      ctx.arc(x, y, brushSize / 2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(124, 111, 255, 0.4)';
+      ctx.fill();
+
+      // 画到 mask canvas（白色 = 要擦除的区域）
+      maskCtx.beginPath();
+      maskCtx.arc(x * scaleX, y * scaleY, (brushSize / 2) * scaleX, 0, Math.PI * 2);
+      maskCtx.fillStyle = 'white';
+      maskCtx.fill();
+    }
+
+    // Brush size
+    brushSizeInput.addEventListener('input', (e) => {
+      brushSize = parseInt(e.target.value);
+      brushSizeLabel.textContent = brushSize;
+    });
+
+    // Undo
+    function saveMaskState() {
+      maskHistory.push(maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height));
+      if (maskHistory.length > 20) maskHistory.shift();
+    }
+
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      if (maskHistory.length > 1) {
+        maskHistory.pop();
+        maskCtx.putImageData(maskHistory[maskHistory.length - 1], 0, 0);
+        redrawCanvas();
+      }
+    });
+
+    // Clear mask
+    document.getElementById('clearMaskBtn').addEventListener('click', () => {
+      maskCtx.fillStyle = 'black';
+      maskCtx.fillRect(0, 0, maskCanvas.width, maskCanvas.height);
+      redrawCanvas();
+      saveMaskState();
+    });
+
+    function redrawCanvas() {
+      ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
+      // 重新绘制 mask 覆盖层
+      const maskData = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height);
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = canvas.width;
+      tempCanvas.height = canvas.height;
+      const tempCtx = tempCanvas.getContext('2d');
+      tempCtx.drawImage(maskCanvas, 0, 0, canvas.width, canvas.height);
+      const displayData = tempCtx.getImageData(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < displayData.data.length; i += 4) {
+        if (displayData.data[i] > 128) {
+          // 白色区域 → 紫色半透明
+          displayData.data[i] = 124;
+          displayData.data[i+1] = 111;
+          displayData.data[i+2] = 255;
+          displayData.data[i+3] = 100;
+        } else {
+          displayData.data[i+3] = 0;
+        }
+      }
+      tempCtx.putImageData(displayData, 0, 0);
+      ctx.drawImage(tempCanvas, 0, 0);
+    }
+
+    // Re-upload
+    document.getElementById('reuploadBtn').addEventListener('click', () => {
+      editor.classList.remove('show');
+      result.classList.remove('show');
+      uploadArea.style.display = '';
+      fileInput.value = '';
+    });
+
+    // ========== API Call ==========
+    removeBtn.addEventListener('click', async () => {
+      // 检查 mask 是否有内容
+      const maskData = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height);
+      let hasWhite = false;
+      for (let i = 0; i < maskData.data.length; i += 4) {
+        if (maskData.data[i] > 128) { hasWhite = true; break; }
+      }
+      if (!hasWhite) {
+        alert('Please brush over the logo/watermark area first!');
+        return;
+      }
+
+      loadingOverlay.classList.add('show');
+      removeBtn.disabled = true;
+
+      try {
+        // 准备 FormData
+        const formData = new FormData();
+        formData.append('image_file', originalFile);
+
+        // mask 转 blob
+        const maskBlob = await new Promise(resolve => {
+          maskCanvas.toBlob(resolve, 'image/png');
+        });
+        formData.append('mask_file', maskBlob, 'mask.png');
+
+        // 调用 ClipDrop API
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'x-api-key': API_KEY },
+          body: formData
+        });
+
+        if (!response.ok) {
+          const err = await response.json().catch(() => ({}));
+          throw new Error(err.error || `API Error: ${response.status}`);
+        }
+
+        const resultBlob = await response.blob();
+        const resultUrl = URL.createObjectURL(resultBlob);
+
+        // 显示结果
+        document.getElementById('beforeImg').src = URL.createObjectURL(originalFile);
+        document.getElementById('afterImg').src = resultUrl;
+
+        editor.classList.remove('show');
+        result.classList.add('show');
+
+        // 下载按钮
+        document.getElementById('downloadBtn').onclick = () => {
+          const a = document.createElement('a');
+          a.href = resultUrl;
+          a.download = 'cleaned_' + (originalFile.name || 'image.png');
+          a.click();
+        };
+
+      } catch (err) {
+        alert('Error: ' + err.message);
+        console.error(err);
+      } finally {
+        loadingOverlay.classList.remove('show');
+        removeBtn.disabled = false;
+      }
+    });
+
+    // Try Again
+    document.getElementById('tryAgainBtn').addEventListener('click', () => {
+      result.classList.remove('show');
+      uploadArea.style.display = '';
+      fileInput.value = '';
+    });
+  </script>
+</body>
+</html>
